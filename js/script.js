@@ -2114,7 +2114,7 @@ function refresh() {
       refreshWSwiftBalance();
       
       if(!WATCHONLY_MODE) {    
-          refreshLegacyClaims();
+          loadClaims();
       }
    }
 }
@@ -3063,6 +3063,7 @@ async function adjustInterest(action) {
 
                   alertSuccess(title, message, tx.hash);
                   refreshAPR();
+                  refresh();
 
                   $('#submit').prop("disabled", false);
                   $('#ajax-loader').hide();
