@@ -3209,7 +3209,7 @@ jQuery(document).ready(function() {
           $('#usePinDiv').hide();
           $('#btnPasswordQR').show();
           $('#btnPasswordEye').hide();
-          $('#signin').text("LOGIN🔐");
+          $('#signin').text("LOGIN");
           $('.pwstrength_viewport_errors').hide();
           $('.pwstrength_viewport_progress').hide();
        } else {
@@ -3221,7 +3221,7 @@ jQuery(document).ready(function() {
           $('#btnPasswordQR').hide();
           $('#btnPasswordEye').show();
           $('#btnPasswordEye').prop("disabled", false);
-          $('#signin').text("LOGIN🔏");
+          $('#signin').text("LOGIN");
           $('.pwstrength_viewport_errors').show();
           $('.pwstrength_viewport_progress').show();
        }
@@ -3244,7 +3244,7 @@ jQuery(document).ready(function() {
           $('#btnPasswordQR').hide();
           $('#btnPasswordEye').show();
           $('#btnPasswordEye').prop("disabled", true);
-          $('#signin').text("CONNECT🦊");
+          $('#signin').text("CONNECT");
           $('.pwstrength_viewport_errors').hide();
           $('.pwstrength_viewport_progress').hide();
        } else {
@@ -3256,7 +3256,7 @@ jQuery(document).ready(function() {
           $('#btnPasswordQR').hide();
           $('#btnPasswordEye').show();
           $('#btnPasswordEye').prop("disabled", false);
-          $('#signin').text("LOGIN🔏");
+          $('#signin').text("LOGIN");
           $('.pwstrength_viewport_errors').show();
           $('.pwstrength_viewport_progress').show();
        }
@@ -3281,7 +3281,7 @@ jQuery(document).ready(function() {
           $('#btnPasswordQR').prop('disabled', false);
           $('#btnPasswordQR').show();
           $('#btnPasswordEye').hide();
-          $('#signin').text("WATCH🕵️");
+          $('#signin').text("WATCH");
           $('.pwstrength_viewport_errors').hide();
           $('.pwstrength_viewport_progress').hide();
        } else {
@@ -3295,7 +3295,7 @@ jQuery(document).ready(function() {
           $('#password').prop('type', 'password');
           $('#btnPasswordQR').hide();
           $('#btnPasswordEye').show();
-          $('#signin').text("LOGIN🔏");
+          $('#signin').text("LOGIN");
           $('.pwstrength_viewport_errors').show();
           $('.pwstrength_viewport_progress').show();
        }
