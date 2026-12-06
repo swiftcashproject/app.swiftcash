@@ -1,4 +1,4 @@
-const CONTRACT = "0x7E6FdC9261CF2439700a84E4E5D833cC8AB1D0a2";
+const CONTRACT = "0x5549Ed1E008fEd5D7F242C60b524509E74DDA5EC";
 const RPCS = [
   "https://bsc-dataseed.bnbchain.org",
   "https://bsc-rpc.publicnode.com"
