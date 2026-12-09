@@ -1,0 +1,9 @@
+
+[Desktop Entry]
+Type=Application
+Name=SwiftCash
+Comment={{comment}}
+Exec={{exec}}{{exec_arg}}
+Icon={{icon}}
+Terminal=false
+Categories={{categories}}
