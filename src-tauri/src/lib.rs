@@ -16,20 +16,32 @@ pub fn run() {
 
             let windows = &app.config().app.windows;
 
+            // Keep the separate splash window on Windows and macOS.
+            #[cfg(not(target_os = "linux"))]
             WebviewWindowBuilder::from_config(app.handle(), &windows[0])?
                 .center()
                 .build()?;
 
+            // Create the main window on all platforms.
             WebviewWindowBuilder::from_config(app.handle(), &windows[1])?
                 .build()?;
 
             let handle = app.handle().clone();
 
+            #[cfg(target_os = "linux")]
+            {
+                // Linux uses the splash overlay inside the main window.
+                if let Some(main) = handle.get_webview_window("main") {
+                    let _ = main.show();
+                    let _ = main.set_focus();
+                }
+            }
+
+            #[cfg(not(target_os = "linux"))]
             thread::spawn(move || {
                 thread::sleep(Duration::from_millis(2500));
 
                 if let Some(main) = handle.get_webview_window("main") {
-                    let _ = main.maximize();
                     let _ = main.show();
                     let _ = main.set_focus();
                 }

@@ -4383,10 +4383,22 @@ function processPendingKeyRequest() {
    });
 }
 
-
 window.addEventListener('DOMContentLoaded', function () {
     if (!window.isDesktop) return;
 
-    // Hide desktop download link
-    document.getElementById('downloadLink')?.remove();
+    // Hide the download link on desktop
+    $("downloadLink").hide();
+
+    // Linux-only splash overlay
+    if (navigator.userAgent.toLowerCase().includes('linux')) {
+        const splash = document.getElementById('linux-splash-overlay');
+
+        if (splash) {
+            splash.style.display = 'flex';
+
+            setTimeout(() => {
+                splash.style.display = 'none';
+            }, 2500);
+        }
+    }
 });

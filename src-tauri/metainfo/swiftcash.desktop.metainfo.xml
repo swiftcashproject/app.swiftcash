@@ -1,0 +1,15 @@
+
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>swiftcash.desktop</id>
+  <name>SwiftCash</name>
+  <summary>SwiftCash Wallet</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>
+      The Official Wallet for SwiftCash
+    </p>
+  </description>
+  <launchable type="desktop-id">swiftcash.desktop</launchable>
+  <icon type="cached">swiftcash.png</icon>
+</component>
