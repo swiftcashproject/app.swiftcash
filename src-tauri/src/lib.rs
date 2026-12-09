@@ -17,6 +17,7 @@ pub fn run() {
             let windows = &app.config().app.windows;
 
             WebviewWindowBuilder::from_config(app.handle(), &windows[0])?
+                .center()
                 .build()?;
 
             WebviewWindowBuilder::from_config(app.handle(), &windows[1])?
