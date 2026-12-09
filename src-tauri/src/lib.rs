@@ -1,10 +1,7 @@
 
-#[cfg(not(target_os = "linux"))]
 use std::{thread, time::Duration};
 
 use tauri::{Manager, WebviewWindowBuilder};
-
-#[cfg(not(target_os = "linux"))]
 use tauri::webview::PageLoadEvent;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
@@ -21,15 +18,26 @@ pub fn run() {
 
             let windows = &app.config().app.windows;
 
-            // Create the main window first, initially hidden.
-            WebviewWindowBuilder::from_config(app.handle(), &windows[1])?
-                .build()?;
-
             let handle = app.handle().clone();
 
-            // Windows and macOS: show splash only after its page loads.
+            // Linux: wait until the main page has loaded before showing it.
+            #[cfg(target_os = "linux")]
+            WebviewWindowBuilder::from_config(app.handle(), &windows[1])?
+                .on_page_load(|main, payload| {
+                    if matches!(payload.event(), PageLoadEvent::Finished) {
+                        let _ = main.maximize();
+                        let _ = main.show();
+                        let _ = main.set_focus();
+                    }
+                })
+                .build()?;
+
+            // Windows and macOS: preserve the existing startup behaviour.
             #[cfg(not(target_os = "linux"))]
             {
+                WebviewWindowBuilder::from_config(app.handle(), &windows[1])?
+                    .build()?;
+
                 let splash_handle = handle.clone();
 
                 WebviewWindowBuilder::from_config(app.handle(), &windows[0])?
@@ -57,16 +65,6 @@ pub fn run() {
                         }
                     })
                     .build()?;
-            }
-
-            // Linux: use the in-window overlay instead.
-            #[cfg(target_os = "linux")]
-            {
-                if let Some(main) = handle.get_webview_window("main") {
-                    let _ = main.maximize();
-                    let _ = main.show();
-                    let _ = main.set_focus();
-                }
             }
 
             Ok(())

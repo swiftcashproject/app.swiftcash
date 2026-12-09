@@ -11,5 +11,5 @@
     </p>
   </description>
   <launchable type="desktop-id">swiftcash.desktop</launchable>
-  <icon type="cached">swiftcash.png</icon>
+  <icon type="stock">swiftcash</icon>
 </component>
