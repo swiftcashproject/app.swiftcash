@@ -4387,7 +4387,7 @@ window.addEventListener('DOMContentLoaded', function () {
     if (!window.isDesktop) return;
 
     // Hide the download link on desktop
-    $("downloadLink").hide();
+    $("#downloadLink").hide();
 
     // Linux-only splash overlay
     if (navigator.userAgent.toLowerCase().includes('linux')) {
