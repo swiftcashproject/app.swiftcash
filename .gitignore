@@ -1,0 +1,16 @@
+
+# Node dependencies
+node_modules/
+
+# Rust build output
+src-tauri/target/
+
+# Generated desktop frontend copy
+desktop/web/
+
+# Build output
+dist/
+
+# Operating system files
+.DS_Store
+Thumbs.db

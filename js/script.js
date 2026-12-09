@@ -4,6 +4,8 @@ var METAMASK_MODE = false;
 var WATCHONLY_MODE = false;
 var WATCHONLY_FLAG = false;
 
+window.isDesktop = !!window.__TAURI_INTERNALS__;
+
 var PARAMS = {
    'SWIFT': {
       isERC20: true,
@@ -3229,36 +3231,49 @@ jQuery(document).ready(function() {
 
     // Metamask connect
     $('#metamasktoggle').click(function() {
-       if ($('#privlogintoggle').hasClass('active')) $('#privlogintoggle').click();
-       if ($('#watchonlytoggle').hasClass('active')) $('#watchonlytoggle').click();
+      
+       // Desktop app: MetaMask is not supported
+       if (window.isDesktop) {
+           $('#metamasktoggle').removeAttr('data-toggle');
+           
+           Swal.fire({
+               icon: 'info',
+               title: 'Not Supported',
+               text: 'MetaMask connection is not supported in the desktop application. Please use the web version to connect with MetaMask.'
+           });
 
-       var state = $('#metamasktoggle').attr('aria-pressed');
-       if (state == "false") {
-          $('#email').val("");
-          $('#password').val("");
-          $('#email').prop("disabled", true);
-          $('#email').prop("placeholder", "");
-          $('#password').prop("disabled", true);
-          $('#password').prop("placeholder", "");
-          $('#usePinDiv').hide();
-          $('#btnPasswordQR').hide();
-          $('#btnPasswordEye').show();
-          $('#btnPasswordEye').prop("disabled", true);
-          $('#signin').text("CONNECT");
-          $('.pwstrength_viewport_errors').hide();
-          $('.pwstrength_viewport_progress').hide();
        } else {
-          $('#email').prop("disabled", false);
-          $('#email').prop("placeholder", "Email");
-          $('#password').prop("disabled", false);
-          $('#password').prop("placeholder", "Password");
-          $('#usePinDiv').show();
-          $('#btnPasswordQR').hide();
-          $('#btnPasswordEye').show();
-          $('#btnPasswordEye').prop("disabled", false);
-          $('#signin').text("LOGIN");
-          $('.pwstrength_viewport_errors').show();
-          $('.pwstrength_viewport_progress').show();
+           if ($('#privlogintoggle').hasClass('active')) $('#privlogintoggle').click();
+           if ($('#watchonlytoggle').hasClass('active')) $('#watchonlytoggle').click();
+
+           var state = $('#metamasktoggle').attr('aria-pressed');
+           if (state == "false") {
+              $('#email').val("");
+              $('#password').val("");
+              $('#email').prop("disabled", true);
+              $('#email').prop("placeholder", "");
+              $('#password').prop("disabled", true);
+              $('#password').prop("placeholder", "");
+              $('#usePinDiv').hide();
+              $('#btnPasswordQR').hide();
+              $('#btnPasswordEye').show();
+              $('#btnPasswordEye').prop("disabled", true);
+              $('#signin').text("CONNECT");
+              $('.pwstrength_viewport_errors').hide();
+              $('.pwstrength_viewport_progress').hide();
+           } else {
+              $('#email').prop("disabled", false);
+              $('#email').prop("placeholder", "Email");
+              $('#password').prop("disabled", false);
+              $('#password').prop("placeholder", "Password");
+              $('#usePinDiv').show();
+              $('#btnPasswordQR').hide();
+              $('#btnPasswordEye').show();
+              $('#btnPasswordEye').prop("disabled", false);
+              $('#signin').text("LOGIN");
+              $('.pwstrength_viewport_errors').show();
+              $('.pwstrength_viewport_progress').show();
+           }
        }
     });
 
@@ -4367,3 +4382,11 @@ function processPendingKeyRequest() {
       alertSuccess("Key sent!", "Your private key was successfully sent to " + request.appName + ".")
    });
 }
+
+
+window.addEventListener('DOMContentLoaded', function () {
+    if (!window.isDesktop) return;
+
+    // Hide desktop download link
+    document.getElementById('downloadLink')?.remove();
+});

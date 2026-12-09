@@ -1,0 +1,24 @@
+{
+  "name": "app.swiftcash.desktop",
+  "version": "1.0.0",
+  "description": "The SwiftCash App is a web-based, **100% non-custodial wallet** for interacting with the SwiftCash network.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/swiftcashproject/app.swiftcash.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/swiftcashproject/app.swiftcash/issues"
+  },
+  "homepage": "https://github.com/swiftcashproject/app.swiftcash#readme",
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.0"
+  }
+}
