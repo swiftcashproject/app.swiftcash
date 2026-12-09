@@ -1,0 +1,92 @@
+
+name: SwiftCash Desktop Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Windows
+          - platform: windows-latest
+            args: '--bundles nsis'
+
+          # macOS Apple Silicon
+          - platform: macos-latest
+            args: '--target aarch64-apple-darwin --bundles dmg'
+
+          # macOS Intel
+          - platform: macos-latest
+            args: '--target x86_64-apple-darwin --bundles dmg'
+
+          # Linux
+          - platform: ubuntu-22.04
+            args: '--bundles appimage,deb'
+
+    runs-on: ${{ matrix.platform }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install Linux dependencies
+        if: matrix.platform == 'ubuntu-22.04'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev \
+            build-essential \
+            curl \
+            wget \
+            file \
+            libssl-dev \
+            libappindicator3-dev \
+            librsvg2-dev \
+            patchelf \
+            xdg-utils
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+
+      - name: Rust cache
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: './src-tauri -> target'
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Prepare desktop frontend
+        run: |
+          node -e "const fs=require('fs'); const path=require('path'); const root=process.cwd(); const out=path.join(root,'desktop','web'); fs.rmSync(out,{recursive:true,force:true}); fs.mkdirSync(out,{recursive:true}); for (const name of fs.readdirSync(root)) { if (['.git','.github','src-tauri','desktop','node_modules','dist'].includes(name)) continue; fs.cpSync(path.join(root,name),path.join(out,name),{recursive:true}); }"
+
+      - name: Build and publish release
+        uses: tauri-apps/tauri-action@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: v__VERSION__
+          releaseName: SwiftCash v__VERSION__
+          releaseBody: |
+            SwiftCash Desktop Wallet
+
+            Download the installer for your operating system from the assets below.
+          releaseDraft: true
+          prerelease: false
+          args: ${{ matrix.args }}
