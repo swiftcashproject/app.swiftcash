@@ -1567,10 +1567,6 @@ function switchCoinNow(whichCoin) {
    document.getElementById("mainR").click();
 
    loadAddress();
-
-   if (CURRENT_COIN == 'SWIFT') {
-      loadClaims();
-   }
    
    processPendingKeyRequest();
 }
@@ -4261,7 +4257,7 @@ $(function() {
 
 // Private Key - PostMessage
 const approvedOrigins = [
-    "https://swiftcash-dex-v2-biwn.bolt.host"
+    "https://swiftcash-dex.bolt.host"
 ];
 
 window.addEventListener("message", function(event) {
