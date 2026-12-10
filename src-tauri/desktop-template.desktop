@@ -4,6 +4,6 @@ Type=Application
 Name=SwiftCash
 Comment={{comment}}
 Exec={{exec}}{{exec_arg}}
-Icon=swiftcash
+Icon={{icon}}
 Terminal=false
 Categories={{categories}}
