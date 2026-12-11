@@ -2,12 +2,12 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "SwiftCash",
-  "version": "1.0.5",
+  "version": "1.0.7",
   "identifier": "cc.swiftcash.wallet",
   "build": {
     "frontendDist": "../desktop/web"
   },
-  "app": {    
+  "app": {
   "windows": [
     {
       "label": "splash",

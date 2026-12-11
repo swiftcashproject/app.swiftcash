@@ -20,17 +20,21 @@ pub fn run() {
 
             let handle = app.handle().clone();
 
-            // Linux: wait until the main page has loaded before showing it.
+            // Linux: create the main window maximized before loading its page.
             #[cfg(target_os = "linux")]
-            WebviewWindowBuilder::from_config(app.handle(), &windows[1])?
-                .on_page_load(|main, payload| {
-                    if matches!(payload.event(), PageLoadEvent::Finished) {
-                        let _ = main.maximize();
-                        let _ = main.show();
-                        let _ = main.set_focus();
-                    }
-                })
-                .build()?;
+            {
+                let mut config = windows[1].clone();
+                config.maximized = true;
+
+                WebviewWindowBuilder::from_config(app.handle(), &config)?
+                    .on_page_load(|main, payload| {
+                        if matches!(payload.event(), PageLoadEvent::Finished) {
+                            let _ = main.show();
+                            let _ = main.set_focus();
+                        }
+                    })
+                    .build()?;
+            }
 
             // Windows and macOS: preserve the existing startup behaviour.
             #[cfg(not(target_os = "linux"))]
