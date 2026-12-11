@@ -1,3 +1,4 @@
+
 const CONTRACT = "0x5549Ed1E008fEd5D7F242C60b524509E74DDA5EC";
 const RPCS = [
   "https://bsc-dataseed.bnbchain.org",
@@ -60,6 +61,7 @@ async function ethCall(data) {
 export default {
   async fetch(request) {
     const headers = { "Content-Type": "application/json; charset=utf-8" };
+
     try {
       const params = new URL(request.url).searchParams;
       const fn = params.get("fn");
@@ -80,24 +82,40 @@ export default {
 
       if (!data) {
         return new Response(
-          JSON.stringify({ error: "Provide ?fn=... (with ?addr=0x... if needed) or ?data=0x..." }),
+          JSON.stringify({
+            error: "Provide ?fn=... (with ?addr=0x... if needed) or ?data=0x..."
+          }),
           { status: 400, headers }
         );
       }
 
       const raw = await ethCall(data);
+
+      // Return plain numeric text for totalSupply and virtualTotalSupply
+      if (fn === "totalSupply" || fn === "virtualTotalSupply") {
+        const decimals = Number(await ethCall(SELECTORS.decimals));
+        return new Response(formatUnits(raw, decimals), {
+          headers: { "Content-Type": "text/plain; charset=utf-8" }
+        });
+      }
+
       if (params.get("raw") === "1") {
-        return new Response(JSON.stringify({ value: raw.toString() }), { headers });
+        return new Response(JSON.stringify({ value: raw.toString() }), {
+          headers
+        });
       }
 
       const decParam = params.get("decimals");
       const decimals =
-        decParam !== null ? Number(decParam) : Number(await ethCall(SELECTORS.decimals));
+        decParam !== null
+          ? Number(decParam)
+          : Number(await ethCall(SELECTORS.decimals));
 
       return new Response(
         JSON.stringify({ value: formatUnits(raw, decimals) }),
         { headers }
       );
+
     } catch (err) {
       return new Response(JSON.stringify({ error: err.message }), {
         status: 400,

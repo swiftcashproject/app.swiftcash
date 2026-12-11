@@ -1926,6 +1926,7 @@ function login() {
    $('#privlogintoggle').prop("disabled", true);
    $('#metamasktoggle').prop("disabled", true);
    $('#watchonlytoggle').prop("disabled", true);
+   $("#downloadLink").hide();
    $("#login-loader").show();
    $("form[role='login']").click();
    hashit(hash.toString("hex"), function(hashed) {
