@@ -20,21 +20,31 @@ pub fn run() {
 
             let handle = app.handle().clone();
 
-            // Linux: create the main window maximized before loading its page.
+            // Linux: force a fresh native resize cycle before showing the WebView.
             #[cfg(target_os = "linux")]
-            {
-                let mut config = windows[1].clone();
-                config.maximized = true;
+            WebviewWindowBuilder::from_config(app.handle(), &windows[1])?
+                .on_page_load(|main, payload| {
+                    if matches!(payload.event(), PageLoadEvent::Finished) {
+                        let main = main.clone();
 
-                WebviewWindowBuilder::from_config(app.handle(), &config)?
-                    .on_page_load(|main, payload| {
-                        if matches!(payload.event(), PageLoadEvent::Finished) {
+                        thread::spawn(move || {
+                            // Restore the hidden window.
+                            let _ = main.unmaximize();
+
+                            thread::sleep(Duration::from_millis(150));
+
+                            // Maximize again to trigger a fresh GTK allocation.
+                            let _ = main.maximize();
+
+                            thread::sleep(Duration::from_millis(300));
+
+                            // Show only after the resize cycle.
                             let _ = main.show();
                             let _ = main.set_focus();
-                        }
-                    })
-                    .build()?;
-            }
+                        });
+                    }
+                })
+                .build()?;
 
             // Windows and macOS: preserve the existing startup behaviour.
             #[cfg(not(target_os = "linux"))]

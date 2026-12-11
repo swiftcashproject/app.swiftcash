@@ -1402,29 +1402,3 @@ ul.social_icon li a:hover {
     width: calc(100% - 30px);
     max-width: 400px;
 }
-
-/* TEMPORARY LINUX SPLASH DEBUGGING */
-
-/* WebView viewport */
-html {
-    outline: 4px solid magenta !important;
-    outline-offset: -4px;
-}
-
-/* Body dimensions */
-body {
-    outline: 4px solid lime !important;
-    outline-offset: -12px;
-}
-
-/* Full-screen splash overlay */
-#linux-splash-overlay {
-    outline: 4px solid red !important;
-    box-sizing: border-box;
-}
-
-/* Splash iframe */
-#linux-splash-overlay iframe {
-    outline: 4px solid yellow !important;
-    box-sizing: border-box;
-}
