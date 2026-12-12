@@ -80,6 +80,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NO_STRIP: true
+          LDAI_NO_APPSTREAM: '1'
+          LDAI_VERBOSE: '1'
         with:
           tagName: v__VERSION__
           releaseName: SwiftCash v__VERSION__
