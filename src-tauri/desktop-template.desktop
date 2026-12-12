@@ -1,9 +1,8 @@
-
 [Desktop Entry]
 Type=Application
 Name=SwiftCash
 Comment={{comment}}
 Exec={{exec}}{{exec_arg}}
-Icon={{icon}}
+Icon=swiftcash
 Terminal=false
-Categories={{categories}}
+Categories=Network;Finance;
