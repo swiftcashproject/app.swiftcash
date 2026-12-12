@@ -1,4 +1,3 @@
-
 {
   "productName": "swiftcash",
   "bundle": {
@@ -6,7 +5,8 @@
       "deb": {
         "desktopTemplate": "desktop-template.desktop",
         "files": {
-          "/usr/share/icons/hicolor/128x128/apps/swiftcash.png": "icons/128x128.png"
+          "/usr/share/icons/hicolor/128x128/apps/swiftcash.png": "icons/128x128.png",
+          "/usr/share/metainfo/swiftcash.desktop.metainfo.xml": "metainfo/swiftcash.desktop.metainfo.xml"
         }
       }
     }
