@@ -1,4 +1,3 @@
-
 name: SwiftCash Desktop Release
 
 on:
@@ -83,6 +82,9 @@ jobs:
         uses: tauri-apps/tauri-action@v1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NO_STRIP: true
+          LDAI_NO_APPSTREAM: '1'
+          LDAI_VERBOSE: '1'
         with:
           tagName: v__VERSION__
           releaseName: SwiftCash v__VERSION__
@@ -93,3 +95,35 @@ jobs:
           releaseDraft: true
           prerelease: false
           args: ${{ matrix.args }}
+
+      - name: Add AppStream metadata to DEB
+        if: matrix.platform == 'ubuntu-24.04'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          DEB=$(find src-tauri/target/release/bundle/deb -maxdepth 1 -type f -name '*.deb' -print -quit)
+
+          if [ -z "$DEB" ]; then
+            echo "Error: DEB package not found."
+            exit 1
+          fi
+
+          WORKDIR=$(mktemp -d)
+          trap 'rm -rf "$WORKDIR"' EXIT
+
+          dpkg-deb -R "$DEB" "$WORKDIR/package"
+
+          mkdir -p "$WORKDIR/package/usr/share/metainfo"
+
+          cp src-tauri/metainfo/swiftcash.desktop.metainfo.xml \
+            "$WORKDIR/package/usr/share/metainfo/swiftcash.desktop.metainfo.xml"
+
+          dpkg-deb -b "$WORKDIR/package" "$WORKDIR/$(basename "$DEB")"
+
+          mv "$WORKDIR/$(basename "$DEB")" "$DEB"
+
+          gh release upload "$GITHUB_REF_NAME" "$DEB" --clobber
+
+          echo "AppStream metadata added and updated DEB uploaded successfully."
