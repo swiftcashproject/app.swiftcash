@@ -2,11 +2,14 @@
   "productName": "swiftcash",
   "bundle": {
     "linux": {
-      "files": {
-        "/usr/share/icons/hicolor/128x128/apps/swiftcash.png": "icons/128x128.png"
+      "appimage": {
+        "files": {
+          "/usr/share/icons/hicolor/128x128/apps/swiftcash.png": "icons/128x128.png"
+        }
       },
       "deb": {
         "files": {
+          "/usr/share/icons/hicolor/128x128/apps/swiftcash.png": "icons/128x128.png",
           "/usr/share/metainfo/swiftcash.desktop.metainfo.xml": "metainfo/swiftcash.desktop.metainfo.xml"
         }
       }
