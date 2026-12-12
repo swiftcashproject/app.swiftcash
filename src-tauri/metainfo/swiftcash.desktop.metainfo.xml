@@ -7,15 +7,11 @@
   <metadata_license>CC0-1.0</metadata_license>
 
   <description>
-<<<<<<< HEAD
     <p>
       The official SwiftCash wallet for Linux. Stake and earn SWIFT,
       view balances, and participate in SWIFT's decentralized monetary policy
       by hiking or cutting the annual rate once per calendar month.
     </p>
-=======
-    <p>The Official SwiftCash Wallet</p>
->>>>>>> ba47188f572e5d0f6a72b92bc6a5475f3af19d2c
   </description>
 
   <url type="homepage">https://swiftcash.cc</url>
