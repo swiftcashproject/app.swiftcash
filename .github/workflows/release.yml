@@ -28,7 +28,7 @@ jobs:
 
           # Linux
           - platform: ubuntu-24.04
-            args: '--bundles appimage,deb'
+            args: '--bundles appimage,deb --verbose'
 
     runs-on: ${{ matrix.platform }}
 
