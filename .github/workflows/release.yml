@@ -50,6 +50,9 @@ jobs:
             libssl-dev \
             libappindicator3-dev \
             librsvg2-dev \
+            librsvg2-bin \
+            desktop-file-utils \
+            zsync \
             patchelf \
             xdg-utils
 
