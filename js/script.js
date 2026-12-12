@@ -3164,31 +3164,34 @@ function copyWholeBalance() {
 }
 
 jQuery(document).ready(function() {
-   // Info - Terms of Use
-   if (Cookies.get('termsAccepted') == null && localStorage.getItem("address") == null) {
-      swal.fire({
-         icon: "info",
-         title: "Non-Custodial Wallet",
-         customClass: {title: "tou-swal-title"},
-         html:
-               "<p style='text-align:left; padding-left:2rem;'>- Private keys never leave the browser <br/>" +
-               "- Your email can be fictitious <br/>" +
-               "- First login acts as registration <br/>" +
-               "- Back up your email and password <br/>" +
-               "- Use a 4-digit PIN for enhanced security <br/>" +
-               "- Back up your private keys </p><br/>" +
-               "If you lose your email, password and/or PIN, without a backup of your private keys, your account cannot be recovered!" +
-            "<br/><br/><span style='font-weight:bold; letter-spacing:2px;'>BE YOUR OWN BANK</span>",
-         confirmButtonText: "Agree",
-         showCancelButton: true
-      }).then((result) => {
-         if (result.isConfirmed) {
-            Cookies.set('termsAccepted', '1', { expires: 30 });
-         } else {
-            window.location = "about:blank";
-         }
-      });
-   }
+    // Info - Terms of Use
+    const termsAccepted = Number(localStorage.getItem("termsAccepted"));
+    const thirtyDays = 30 * 24 * 60 * 60 * 1000;
+
+    if ((!termsAccepted || Date.now() - termsAccepted >= thirtyDays) && localStorage.getItem("address") == null) {
+       swal.fire({
+          icon: "info",
+          title: "Non-Custodial Wallet",
+          customClass: {title: "tou-swal-title"},
+          html:
+                "<p style='text-align:left; padding-left:2rem;'>- Private keys never leave the browser <br/>" +
+                "- Your email can be fictitious <br/>" +
+                "- First login acts as registration <br/>" +
+                "- Back up your email and password <br/>" +
+                "- Use a 4-digit PIN for enhanced security <br/>" +
+                "- Back up your private keys </p><br/>" +
+                "If you lose your email, password and/or PIN, without a backup of your private keys, your account cannot be recovered!" +
+             "<br/><br/><span style='font-weight:bold; letter-spacing:2px;'>BE YOUR OWN BANK</span>",
+          confirmButtonText: "Agree",
+          showCancelButton: true
+       }).then((result) => {
+          if (result.isConfirmed) {
+             localStorage.setItem("termsAccepted", Date.now().toString());
+          } else {
+             window.location = "about:blank";
+          }
+       });
+    }
 
     // Private key login
     $('#privlogintoggle').click(function() {

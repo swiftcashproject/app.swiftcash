@@ -1,5 +1,7 @@
 
 const CONTRACT = "0x5549Ed1E008fEd5D7F242C60b524509E74DDA5EC";
+const LIQUIDITY = "0xBbc6fC2e26dCdf41C6a7bD05ea2D15fdCcF9bDc4";
+
 const RPCS = [
   "https://bsc-dataseed.bnbchain.org",
   "https://bsc-rpc.publicnode.com"
@@ -68,6 +70,31 @@ export default {
       const addr = params.get("addr");
       let data = params.get("data");
 
+      if (fn === "circulatingSupply" || fn === "virtualCirculatingSupply") {
+        const isVirtual = fn === "virtualCirculatingSupply";
+
+        const [supply, available, staked, accrued, decimals] = await Promise.all([
+          ethCall(isVirtual ? SELECTORS.virtualTotalSupply : SELECTORS.totalSupply),
+          ethCall(encodeAddressArg(SELECTORS.balanceOf, LIQUIDITY)),
+          ethCall(encodeAddressArg(SELECTORS.stakedBalanceOf, LIQUIDITY)),
+          isVirtual
+            ? ethCall(encodeAddressArg(SELECTORS.accruedInterestOf, LIQUIDITY))
+            : Promise.resolve(0n),
+          ethCall(SELECTORS.decimals)
+        ]);
+
+        const circulating = supply - available - staked - accrued;
+
+        if (circulating < 0n) {
+          throw new Error("Liquidity reserve exceeds total supply");
+        }
+
+        return new Response(formatUnits(circulating, decimals), {
+          headers: { "Content-Type": "text/plain; charset=utf-8" }
+        });
+      }
+
+
       if (!data && fn) {
         if (
           fn === "balanceOf" ||
@@ -91,7 +118,6 @@ export default {
 
       const raw = await ethCall(data);
 
-      // Return plain numeric text for totalSupply and virtualTotalSupply
       if (fn === "totalSupply" || fn === "virtualTotalSupply") {
         const decimals = Number(await ethCall(SELECTORS.decimals));
         return new Response(formatUnits(raw, decimals), {
