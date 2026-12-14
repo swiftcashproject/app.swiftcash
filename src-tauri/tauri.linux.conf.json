@@ -1,0 +1,22 @@
+{
+  "productName": "swiftcash",
+  "bundle": {
+    "linux": {
+      "deb": {
+        "desktopTemplate": "desktop-template.desktop",
+        "files": {
+          "/usr/share/icons/hicolor/128x128/apps/swiftcash.png": "icons/128x128.png",
+          "/usr/share/icons/hicolor/256x256/apps/swiftcash.png": "icons/128x128@2x.png",
+          "/usr/share/icons/hicolor/512x512/apps/swiftcash.png": "icons/icon.png"
+        }
+      },
+      "appimage": {
+        "files": {
+          "/usr/share/icons/hicolor/128x128/apps/swiftcash.png": "icons/128x128.png",
+          "/usr/share/icons/hicolor/256x256/apps/swiftcash.png": "icons/128x128@2x.png",
+          "/usr/share/icons/hicolor/512x512/apps/swiftcash.png": "icons/icon.png"
+        }
+      }
+    }
+  }
+}

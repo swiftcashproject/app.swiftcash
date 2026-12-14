@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=SwiftCash
+Comment={{comment}}
+Exec={{exec}}{{exec_arg}}
+Icon=swiftcash
+Terminal=false
+Categories=Network;Finance;
+StartupWMClass=app
