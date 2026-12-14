@@ -3,6 +3,7 @@
 use std::{thread, time::Duration};
 
 use tauri::{Manager, webview::PageLoadEvent};
+use tauri_plugin_opener::OpenerExt;
 
 #[cfg(not(target_os = "linux"))]
 use tauri::WebviewWindowBuilder;
@@ -37,14 +38,12 @@ pub fn run() {
         // Must be registered first.
         .plugin(tauri_plugin_single_instance::init(
             |app, _args, _cwd| {
-                // Linux uses a native Window with child WebViews.
                 #[cfg(target_os = "linux")]
                 if let Some(window) = app.get_window("main") {
                     let _ = window.show();
                     let _ = window.set_focus();
                 }
 
-                // Windows and macOS use a WebviewWindow.
                 #[cfg(not(target_os = "linux"))]
                 if let Some(window) = app.get_webview_window("main") {
                     let _ = window.show();
@@ -52,6 +51,7 @@ pub fn run() {
                 }
             },
         ))
+        .plugin(tauri_plugin_opener::init())
         .setup(|app| {
             if cfg!(debug_assertions) {
                 app.handle().plugin(
@@ -91,6 +91,9 @@ pub fn run() {
 
                 let main_loaded = Arc::new(AtomicBool::new(false));
 
+                // Handle links requesting a new window.
+                let opener_handle = app.handle().clone();
+
                 // Create the main application WebView first.
                 let splash_for_load = Arc::clone(&splash_webview);
                 let loaded_flag = Arc::clone(&main_loaded);
@@ -98,6 +101,23 @@ pub fn run() {
                 let main_builder =
                     tauri::webview::WebviewBuilder::from_config(main_config)
                         .auto_resize()
+                        .on_new_window(move |url, _features| {
+                            if matches!(
+                                url.scheme(),
+                                "http" | "https" | "mailto"
+                            ) {
+                                if let Err(error) = opener_handle
+                                    .opener()
+                                    .open_url(url.as_str(), None::<&str>)
+                                {
+                                    log::error!(
+                                        "Failed to open external URL: {error}"
+                                    );
+                                }
+                            }
+
+                            tauri::webview::NewWindowResponse::Deny
+                        })
                         .on_page_load(move |_webview, payload| {
                             if matches!(payload.event(), PageLoadEvent::Finished) {
                                 loaded_flag.store(true, Ordering::SeqCst);
@@ -195,7 +215,27 @@ pub fn run() {
                 let windows = &app.config().app.windows;
                 let handle = app.handle().clone();
 
+                // Handle links requesting a new window.
+                let opener_handle = handle.clone();
+
                 WebviewWindowBuilder::from_config(app.handle(), &windows[1])?
+                    .on_new_window(move |url, _features| {
+                        if matches!(
+                            url.scheme(),
+                            "http" | "https" | "mailto"
+                        ) {
+                            if let Err(error) = opener_handle
+                                .opener()
+                                .open_url(url.as_str(), None::<&str>)
+                            {
+                                log::error!(
+                                    "Failed to open external URL: {error}"
+                                );
+                            }
+                        }
+
+                        tauri::webview::NewWindowResponse::Deny
+                    })
                     .build()?;
 
                 let splash_handle = handle.clone();
