@@ -33,7 +33,7 @@ gh attestation verify <path-to-downloaded-file> --repo swiftcashproject/app.swif
 For example:
 
 ```bash
-gh attestation verify swiftcash_1.0.7_amd64.deb --repo swiftcashproject/app.swiftcash
+gh attestation verify swiftcash_1.0.0_amd64.deb --repo swiftcashproject/app.swiftcash
 ```
 
 If verification succeeds, `gh` confirms the file's provenance against `swiftcashproject/app.swiftcash`.
