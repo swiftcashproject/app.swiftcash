@@ -2,10 +2,10 @@
 #[cfg(not(target_os = "linux"))]
 use std::{thread, time::Duration};
 
-use tauri::webview::PageLoadEvent;
+use tauri::{Manager, webview::PageLoadEvent};
 
 #[cfg(not(target_os = "linux"))]
-use tauri::{Manager, WebviewWindowBuilder};
+use tauri::WebviewWindowBuilder;
 
 #[cfg(target_os = "linux")]
 use std::sync::{
@@ -34,6 +34,24 @@ fn centered_splash_position(
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
+        // Must be registered first.
+        .plugin(tauri_plugin_single_instance::init(
+            |app, _args, _cwd| {
+                // Linux uses a native Window with child WebViews.
+                #[cfg(target_os = "linux")]
+                if let Some(window) = app.get_window("main") {
+                    let _ = window.show();
+                    let _ = window.set_focus();
+                }
+
+                // Windows and macOS use a WebviewWindow.
+                #[cfg(not(target_os = "linux"))]
+                if let Some(window) = app.get_webview_window("main") {
+                    let _ = window.show();
+                    let _ = window.set_focus();
+                }
+            },
+        ))
         .setup(|app| {
             if cfg!(debug_assertions) {
                 app.handle().plugin(
