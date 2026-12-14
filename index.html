@@ -30,8 +30,11 @@
         object-src 'none';
         connect-src
             'self'
+            ipc:
+            http://ipc.localhost
             https://bsc-dataseed.bnbchain.org
             https://api.blockcypher.com
+            https://api.coingecko.com
             https://api.blockchair.com;
     ">
     

@@ -4276,7 +4276,7 @@ $(function() {
 
 // Private Key - PostMessage
 const approvedOrigins = [
-    "https://swiftcash-dex.bolt.host"
+    "https://dex.swiftcash.cc"
 ];
 
 window.addEventListener("message", function(event) {
