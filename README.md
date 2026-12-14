@@ -1,10 +1,48 @@
 # SwiftCash App / Wallet
 
-The SwiftCash App is a web-based, **100% non-custodial wallet** for interacting with the SwiftCash network.
+The SwiftCash App is a **100% non-custodial wallet** for interacting with the SwiftCash network.
 
-Your private keys are generated and stored locally in your browser and **never leave your browser**. The application does not transmit your private keys to any server. You remain in full control of your funds.
+Your private keys are generated and stored locally and **never leave your device**. The application does not transmit your private keys to any server. You remain in full control of your funds.
 
-You can download the source code and run the application locally using a simple HTTP web server.
+## Desktop App Downloads
+
+Pre-built desktop packages are published on the [SwiftCash Releases page](https://github.com/swiftcashproject/app.swiftcash/releases):
+
+- **Windows:** `.exe` installer (NSIS)
+- **macOS:** `.dmg` disk image for Apple Silicon (`aarch64`) and Intel (`x86_64`)
+- **Linux:** `.AppImage` and `.deb` packages
+
+### macOS Note (Unsigned / Un-notarized Builds)
+
+If a downloaded macOS `.dmg` is not notarized by Apple, macOS Gatekeeper may block opening it on first launch. After moving `SwiftCash.app` to **Applications**, you can allow it in **System Settings > Privacy & Security** or run `xattr -cr /Applications/SwiftCash.app` in Terminal.
+
+### Verify Build Attestations
+
+GitHub Actions generates build provenance attestations for release artifacts built from this repository so you can verify that a downloaded file was built by this repository's workflow rather than modified afterwards.
+
+1. Install the **GitHub CLI (`gh`)** if you do not already have it installed:
+   - **Windows:** `winget install --id GitHub.cli`
+   - **macOS:** `brew install gh`
+   - **Linux (Ubuntu/Debian):** `sudo apt install gh`
+2. Open a terminal in the folder containing your downloaded installer or package and run:
+
+```bash
+gh attestation verify <path-to-downloaded-file> --repo swiftcashproject/app.swiftcash
+```
+
+For example:
+
+```bash
+gh attestation verify swiftcash_1.0.7_amd64.deb --repo swiftcashproject/app.swiftcash
+```
+
+If verification succeeds, `gh` confirms the file's provenance against `swiftcashproject/app.swiftcash`.
+
+---
+
+## Run as a Local Web App
+
+You can also download the source code and run the application locally using a simple HTTP web server.
 
 No Node.js, npm, build tools, or project dependencies are required. All you need is Python (recommended) or another web server.
 
@@ -98,7 +136,7 @@ brew install python
 
 Alternatively, download the installer from the official Python website:
 
-https://www.python.org/downloads/
+[https://www.python.org/downloads/](https://www.python.org/downloads/)
 
 After installation, open a new terminal and verify:
 
