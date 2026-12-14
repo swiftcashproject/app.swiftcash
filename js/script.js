@@ -4390,3 +4390,36 @@ window.addEventListener('DOMContentLoaded', function () {
     $("#downloadLink").hide();
 
 });
+
+// Open external links in the system browser when running in Tauri.
+(function () {
+    const opener = window.__TAURI__?.opener;
+
+    if (!opener || typeof opener.openUrl !== "function") return;
+
+    document.addEventListener("click", function (event) {
+        if (event.defaultPrevented || event.button !== 0) return;
+
+        const anchor = event.target instanceof Element
+            ? event.target.closest("a[href]")
+            : null;
+
+        if (!anchor || anchor.target.toLowerCase() !== "_blank") return;
+
+        let url;
+
+        try {
+            url = new URL(anchor.href);
+        } catch {
+            return;
+        }
+
+        if (!["http:", "https:", "mailto:"].includes(url.protocol)) return;
+
+        event.preventDefault();
+
+        opener.openUrl(url.href).catch(function (error) {
+            console.error("Failed to open external link:", error);
+        });
+    }, true);
+})();
