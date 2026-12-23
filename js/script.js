@@ -1609,7 +1609,7 @@ async function connectMetaMask() {
          provider = new ethers.BrowserProvider(window.ethereum);
       }
 
-      address = accounts[0];
+      address = ethers.getAddress(accounts[0]);
 
       wallet = await provider.getSigner();
       METAMASK_MODE = true;
@@ -1629,7 +1629,6 @@ async function connectMetaMask() {
       );
    }
 }
-
 
 async function watchAnAddress() {
 
@@ -1707,7 +1706,7 @@ if (window.ethereum)
          return;
       }
 
-      address = accounts[0];
+      address = ethers.getAddress(accounts[0]);
 
       var provider = new ethers.BrowserProvider(window.ethereum);
       wallet = await provider.getSigner();
