@@ -1,6 +1,6 @@
 
 const CONTRACT = "0x5549Ed1E008fEd5D7F242C60b524509E74DDA5EC";
-const LIQUIDITY = "0xBbc6fC2e26dCdf41C6a7bD05ea2D15fdCcF9bDc4";
+const LIQUIDITY = "0x186BA3E093e68679bAFe7C5E6944212953105649";
 
 const RPCS = [
   "https://bsc-dataseed.bnbchain.org",
